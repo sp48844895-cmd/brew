@@ -469,7 +469,8 @@ module Homebrew
         pr_title = if args.bump_synced.nil?
           "#{formula.name} #{new_formula_version}"
         else
-          "#{Array(args.bump_synced).join(" ")} #{new_formula_version}"
+          bump_synced = Array(args.bump_synced)
+          "#{bump_synced.first(5).join(" ")}#{" ..." if bump_synced.count > 5} #{new_formula_version}"
         end
 
         pr_message = "Created with `brew bump-formula-pr`."
